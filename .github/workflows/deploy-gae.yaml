@@ -11,14 +11,14 @@ on:
 jobs:
   auto_deploy_gae:
     permissions: write-all
-    runs-on: ubuntu-20.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     steps:
       - name: Setup Node.js 18
-        uses: actions/setup-node@v2
+        uses: actions/setup-node@v7
         with:
-          node-version: 18
-      - uses: actions/checkout@v2
+          node-version: 26
+      - uses: actions/checkout@v7
       - name: 'Generate .env'
         run: |
           echo "${{ secrets.ENV_CONTENTS }}" > .env
@@ -27,7 +27,7 @@ jobs:
       - name: yarn build
         run: yarn build
       - id: 'auth'
-        uses: 'google-github-actions/auth@v0'
+        uses: 'google-github-actions/auth@v3'
         with:
           credentials_json: '${{ secrets.GCP_SA_KEY }}'
       - name: 'Extract branch name'
@@ -39,7 +39,7 @@ jobs:
           echo "short_ref=${formatted_ref}" >> $GITHUB_ENV
       - name: 'Deploy to App Engine'
         id: 'deploy'
-        uses: 'google-github-actions/deploy-appengine@v0'
+        uses: 'google-github-actions/deploy-appengine@v3'
         with:
           deliverables: 'app.yaml'
           version: ${{ env.short_ref }}

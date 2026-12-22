@@ -10,16 +10,16 @@
     "start": "HOST=0.0.0.0 PORT=8080 node ./.output/server/index.mjs"
   },
   "devDependencies": {
-    "@types/node": "^18",
+    "@types/node": "^26.0.0",
     "nuxt": "^3.4.2",
-    "prettier": "^2.8.8",
-    "sass": "^1.62.1",
-    "sass-loader": "^13.2.2",
-    "typescript": "^5.0.4"
+    "prettier": "^3.0.0",
+    "sass": "^2.0.0",
+    "sass-loader": "^17.0.0",
+    "typescript": "^7.0.0"
   },
   "dependencies": {
     "firebase": "^9.21.0",
-    "primeicons": "^6.0.1",
-    "primevue": "^3.27.0"
+    "primeicons": "^8.0.0",
+    "primevue": "^5.0.0"
   }
 }
