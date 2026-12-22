@@ -22,10 +22,10 @@ jobs:
         env:
           APP_ENV: ${{ secrets.ENV_CONTENTS }}
         run: printf '%s\n' "$APP_ENV" > .env
-      - name: yarn install
-        run: yarn install --frozen-lockfile
-      - name: yarn build
-        run: yarn build
+      - uses: pnpm/action-setup@v4
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm audit --audit-level=low
+      - run: pnpm build
       - id: 'auth'
         uses: 'google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77'
         with:
