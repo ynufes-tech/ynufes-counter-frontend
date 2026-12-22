@@ -1,42 +1,15 @@
-# Nuxt 3 Minimal Starter
+# 入場者数カウンターのフロントエンド（運用終了）
 
-Look at the [Nuxt 3 documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+このリポジトリは当時の実装を保存するための読み取り専用アーカイブです。
+現在運用中のデプロイ先はありません。本番・ステージング・開発・プレビューの全環境で公開と更新を終了しました。
 
-## Setup
+## 当時の用途と構成
 
-Make sure to install the dependencies:
+入場者数の集計・表示に使用していた画面です。
 
-```bash
-# yarn
-yarn install
+Nuxt 3 で実装し、Google App Engine（`ynufes-visitor-counter` の `default` サービス）と Firebaseを利用していました。
+リポジトリ内のデプロイ設定は当時の構成を記録するために残しています。自動デプロイは停止しています。
 
-# npm
-npm install
+## コードを参照する方へ
 
-# pnpm
-pnpm install
-```
-
-## Development Server
-
-Start the development server on `http://localhost:3000`
-
-```bash
-npm run dev
-```
-
-## Production
-
-Build the application for production:
-
-```bash
-npm run build
-```
-
-Locally preview production build:
-
-```bash
-npm run preview
-```
-
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+依存関係の更新やセキュリティ修正は終了しています。再利用する場合は、依存関係と外部サービスへの接続設定を見直し、当時の認証情報やデプロイ設定をそのまま使用しないでください。
